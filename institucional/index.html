@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hall School | Educação tecnológica para crianças e adolescentes</title>
+<meta name="description" content="Hall School: escola de tecnologia para crianças e adolescentes de 6 a 16 anos. Robótica, programação, inteligência artificial, criação de jogos, design gráfico, informática e empreendedorismo digital. Para famílias, escolas, franqueados e empresas.">
+<meta property="og:title" content="Hall School · Educação tecnológica de 6 a 16 anos">
+<meta property="og:description" content="Unidades, escolas parceiras, Hall Online, franquias e Hall Benefício para empresas.">
+<meta property="og:image" content="../assets/lab-kids.webp">
+<meta name="theme-color" content="#071230">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --navy:#071230; --navy-2:#0b1f52; --blue:#1d4ed8; --blue-2:#2563eb; --sky:#7dd3fc; --cyan:#06b6d4;
+  --ink:#0f172a; --body:#334155; --muted:#64748b; --line:#e2e8f0; --soft:#f5f7ff; --white:#ffffff;
+  --violet:#8b5cf6; --amber:#f59e0b; --green:#10b981; --red:#ef4444;
+  --font-d:"Unbounded","Arial Black",system-ui,sans-serif; --font-b:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gl:max(20px,env(safe-area-inset-left,0px)); --gr:max(20px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.65 var(--font-b);color:var(--body);background:var(--white);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--font-d);color:var(--ink);margin:0;line-height:1.08;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue-2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.kick{display:inline-block;font:800 12px/1 var(--font-b);letter-spacing:.18em;text-transform:uppercase;color:var(--blue-2)}
+.kick.light{color:var(--sky)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:15px 26px;font-weight:800;font-size:15.5px;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-blue{background:var(--blue-2);color:#fff;box-shadow:0 12px 28px -10px rgba(37,99,235,.65)}
+.btn-white{background:#fff;color:var(--navy)}
+.btn-line{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn-line:hover{border-color:#fff}
+.btn-line-dark{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn svg{width:18px;height:18px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:30;transition:background .3s,box-shadow .3s;padding-top:env(safe-area-inset-top,0px)}
+.top.solid{background:rgba(7,18,48,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 30px -20px rgba(0,0,0,.6)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand img{width:42px;height:42px}
+.brand b{font:800 16px/1 var(--font-d);letter-spacing:.06em;display:block}
+.brand small{display:block;font:600 9.5px/1.4 var(--font-b);letter-spacing:.24em;color:var(--sky);text-transform:uppercase;margin-top:4px}
+.menu{margin-left:auto;display:flex;align-items:center;gap:26px}
+.menu a{color:#dbe6ff;text-decoration:none;font-weight:700;font-size:14.5px}
+.menu a:hover{color:#fff}
+.menu .btn{padding:11px 20px;font-size:14px;color:#fff}
+.burger{display:none;margin-left:auto;width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer}
+.burger svg{width:22px;height:22px;margin:auto}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(900px 620px at 82% 32%,rgba(37,99,235,.55),transparent 62%),linear-gradient(160deg,var(--navy),var(--navy-2));color:#fff;overflow:hidden;padding-top:76px}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(125,211,252,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(125,211,252,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:30px;padding-block:70px 0}
+.hero h1{color:#fff;font-size:clamp(40px,6.4vw,84px);font-weight:900;line-height:.98;margin:18px 0 22px}
+.hero h1 span{display:block;color:var(--sky);font-size:.46em;font-weight:800;line-height:1.15;margin-top:14px}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#cbd5e1;max-width:560px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-mascot{position:relative;justify-self:center;width:min(420px,100%);align-self:end}
+.hero-mascot img{width:100%;filter:drop-shadow(0 30px 60px rgba(0,0,0,.45));animation:float 4.5s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-14px)}}
+.hero-stats{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.12);margin-top:40px}
+.hero-stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:28px}
+.stat b{display:block;font:800 clamp(24px,2.6vw,34px)/1 var(--font-d);color:#fff}
+.stat span{display:block;margin-top:8px;color:#a5b4cf;font-size:14px;font-weight:600}
+
+/* sections */
+.sec{padding-block:110px}
+.sec.soft{background:var(--soft)}
+.sec.dark{background:linear-gradient(160deg,var(--navy),var(--navy-2));color:#cbd5e1}
+.sec.dark h2,.sec.dark h3{color:#fff}
+.sec-head{max-width:780px;margin-bottom:54px}
+.sec-head h2{font-size:clamp(30px,4vw,52px);margin:14px 0 16px}
+.sec-head p{font-size:18px;color:var(--muted)}
+.sec.dark .sec-head p{color:#a5b4cf}
+.center{text-align:center;margin-inline:auto}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.about .photo{border-radius:28px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(13,40,120,.55)}
+.about .photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.about p.big{font-size:20px;line-height:1.6;color:var(--ink);margin-bottom:22px}
+.mvv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.mvv div{border-top:3px solid var(--blue-2);padding-top:14px}
+.mvv h3{font-size:15px;margin-bottom:6px}
+.mvv p{font-size:14.5px;color:var(--muted)}
+
+/* solutions */
+.sol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.scard{position:relative;border-radius:24px;padding:30px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;gap:14px;transition:transform .25s,box-shadow .25s}
+.scard:hover{transform:translateY(-4px);box-shadow:0 30px 60px -36px rgba(13,40,120,.45)}
+.scard .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff}
+.scard .ic svg{width:28px;height:28px}
+.scard h3{font-size:21px}
+.scard p{color:var(--muted);font-size:15.5px}
+.scard .for{font:800 11.5px/1 var(--font-b);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.scard a.more{margin-top:auto;font-weight:800;color:var(--blue-2);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+.scard a.more::after{content:"→";transition:transform .2s}
+.scard:hover a.more::after{transform:translateX(4px)}
+
+/* method */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+.step{border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:28px;background:rgba(255,255,255,.04)}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font:800 40px/1 var(--font-d);color:var(--sky);margin-bottom:18px}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{font-size:15px;color:#a5b4cf}
+
+/* courses */
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.course{border-radius:22px;padding:26px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:12px}
+.course .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center}
+.course .ic svg{width:26px;height:26px}
+.course h3{font-size:18px}
+.course p{color:var(--muted);font-size:15px}
+.course.cta{background:linear-gradient(160deg,var(--blue-2),var(--blue));border:0;color:#dbeafe}
+.course.cta h3{color:#fff}
+.course.cta p{color:#dbeafe}
+
+/* kids band */
+.band{position:relative;background:linear-gradient(160deg,var(--navy),var(--navy-2));overflow:hidden;padding-top:90px}
+.band .wrap{position:relative;z-index:1;text-align:center}
+.band h2{color:#fff;font-size:clamp(28px,4vw,50px);max-width:880px;margin:14px auto 16px}
+.band p{color:#a5b4cf;font-size:18px;max-width:640px;margin:0 auto}
+.band img.kids{width:min(1200px,100%);margin:40px auto 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+
+/* app */
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.phone{justify-self:center;width:min(320px,100%);aspect-ratio:9/18.5;border-radius:44px;background:#0d1020;padding:12px;box-shadow:0 40px 80px -30px rgba(13,40,120,.6)}
+.phone .scr{width:100%;height:100%;border-radius:34px;background:linear-gradient(180deg,#e7e2ff,#d9e6ff);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:30px 18px 18px;gap:12px;text-align:center}
+.phone .scr b{font:900 22px/1.05 var(--font-d);color:#2f3a8a}
+.phone .scr img{width:100%;margin-top:auto;margin-bottom:-18px}
+.phone .fake{width:100%;display:grid;gap:8px;background:#fff;border-radius:20px;padding:12px;box-shadow:0 10px 24px -14px rgba(40,50,140,.4)}
+.phone .fake i{display:block;height:34px;border-radius:12px;background:#f1f4ff}
+.phone .fake i.b{background:linear-gradient(180deg,#4b8bff,#2357d6)}
+.phone .row{display:flex;gap:8px}
+.phone .chip{background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:800;color:#5a6488}
+.phone .chip.on{background:var(--blue-2);color:#fff}
+.feats{display:grid;gap:14px;margin:26px 0 30px}
+.feat{display:flex;gap:14px;align-items:flex-start}
+.feat i{flex:none;width:40px;height:40px;border-radius:12px;background:#e8efff;color:var(--blue-2);display:grid;place-items:center}
+.feat i svg{width:20px;height:20px}
+.feat b{display:block;color:var(--ink);font-size:16px}
+.feat span{color:var(--muted);font-size:15px}
+
+/* franchise */
+.fran{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:50px;align-items:center}
+.ftable{border-radius:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);overflow:hidden}
+.ftable div{display:flex;justify-content:space-between;gap:16px;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
+.ftable div:last-child{border-bottom:0}
+.ftable span{color:#a5b4cf}.ftable b{color:#fff;text-align:right}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:50px;align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px;cursor:pointer;color:var(--body)}
+.tabs button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+form.box{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:0 30px 60px -40px rgba(13,40,120,.35)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgrid .full{grid-column:1/-1}
+.field label{display:block;font-weight:800;font-size:13.5px;color:var(--ink);margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--soft);font-size:15.5px;outline:none}
+.field input:focus,.field textarea:focus{border-color:var(--blue-2);background:#fff}
+.field textarea{min-height:110px;resize:vertical}
+.msg{font-weight:700;font-size:14.5px;margin-top:12px;min-height:22px}
+.msg.ok{color:#0f9e6e}.msg.err{color:#d93652}
+.contact-info{display:grid;gap:18px;margin-top:26px}
+.contact-info div{display:flex;gap:14px}
+.contact-info i{flex:none;width:44px;height:44px;border-radius:14px;background:#e8efff;color:var(--blue-2);display:grid;place-items:center}
+.contact-info i svg{width:21px;height:21px}
+.contact-info b{display:block;color:var(--ink)}
+.contact-info span{color:var(--muted);font-size:15px}
+
+/* footer */
+footer{background:var(--navy);color:#a5b4cf;padding-block:60px 40px}
+footer .grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px}
+footer h4{color:#fff;font-size:13px;letter-spacing:.08em;margin-bottom:14px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:14.5px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+footer .legal{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px}
+
+/* responsive */
+@media (max-width:980px){
+  .menu{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(7,18,48,.98);padding:10px var(--gr) 22px var(--gl)}
+  .menu.open{display:flex}
+  .menu a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .menu .btn{margin-top:14px;justify-content:center}
+  .burger{display:grid}
+  .top.open{background:rgba(7,18,48,.98)}
+  .hero .wrap{grid-template-columns:1fr;padding-top:40px;text-align:left}
+  .hero-mascot{width:auto;margin-top:6px}
+  .hero-mascot img{max-height:340px;width:auto;margin:0 auto}
+  .hero-stats .wrap{grid-template-columns:repeat(2,1fr)}
+  .about,.app,.fran,.contact{grid-template-columns:1fr;gap:36px}
+  .sol{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  footer .grid{grid-template-columns:1fr 1fr}
+  .sec{padding-block:80px}
+}
+@media (max-width:620px){
+  .sol,.steps,.mvv,.fgrid{grid-template-columns:1fr}
+  .fgrid .full{grid-column:auto}
+  footer .grid{grid-template-columns:1fr}
+  .hero h1{font-size:44px}
+  .sec{padding-block:64px}
+  form.box{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Hall School, início"><img src="../assets/logo.png" alt="" width="42" height="42"><span><b>HALL SCHOOL</b><small>of the future</small></span></a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <a href="#quem-somos">Quem somos</a>
+      <a href="#solucoes">Soluções</a>
+      <a href="#metodologia">Metodologia</a>
+      <a href="#cursos">Cursos</a>
+      <a href="#franquias">Seja franqueado</a>
+      <a href="#contato">Contato</a>
+      <a class="btn btn-blue" href="../">Matricule seu filho</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kick light">Educação tecnológica · 6 a 16 anos</span>
+      <h1>Hall School<span>Formando a geração que cria o futuro digital</span></h1>
+      <p class="lead">Robótica, programação, inteligência artificial, criação de jogos, design e empreendedorismo digital, com aprendizagem baseada em projetos, em unidades, escolas parceiras e online.</p>
+      <div class="ctas">
+        <a class="btn btn-white" href="#solucoes">Conheça as soluções</a>
+        <a class="btn btn-line" href="#contato">Fale com a gente</a>
+      </div>
+    </div>
+    <div class="hero-mascot"><img src="../assets/app/hall-full.webp" alt="Hall, o mascote da Hall School" width="512" height="1071"></div>
+  </div>
+  <div class="hero-stats">
+    <div class="wrap">
+      <div class="stat"><b>6–16</b><span>anos, turmas por faixa de idade</span></div>
+      <div class="stat"><b>7</b><span>trilhas de tecnologia</span></div>
+      <div class="stat"><b>24 meses</b><span>de formação completa</span></div>
+      <div class="stat"><b>300+</b><span>cursos no Hall Online</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="quem-somos">
+  <div class="wrap about">
+    <div class="photo"><img src="../assets/lab-kids.webp" alt="Crianças programando robôs no laboratório da Hall School" width="1316" height="986" loading="lazy"></div>
+    <div>
+      <span class="kick">Quem somos</span>
+      <h2 style="font-size:clamp(30px,4vw,48px);margin:14px 0 20px">Uma escola criada para formar protagonistas do futuro</h2>
+      <p class="big">A Hall School une educação, tecnologia e criatividade para preparar crianças e adolescentes para um mundo cada vez mais digital.</p>
+      <p>Mais do que ensinar ferramentas, criamos experiências práticas que estimulam autonomia, colaboração, pensamento crítico e a capacidade de transformar ideias em projetos reais. A primeira unidade fica em Santo Amaro, São Paulo, e a rede está em expansão.</p>
+      <div class="mvv">
+        <div><h3>Missão</h3><p>Democratizar o acesso à educação tecnológica e ampliar oportunidades.</p></div>
+        <div><h3>Visão</h3><p>Ser referência em educação tecnológica e formação de talentos.</p></div>
+        <div><h3>Valores</h3><p>Inovação, inclusão, ética, colaboração, criatividade e responsabilidade.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec soft" id="solucoes">
+  <div class="wrap">
+    <div class="sec-head"><span class="kick">Soluções</span><h2>Um currículo, uma marca, seis formas de chegar até você</h2><p>O mesmo currículo de tecnologia, o mesmo app e a mesma qualidade, para cada tipo de público.</p></div>
+    <div class="sol">
+      <article class="scard"><span class="ic" style="background:var(--navy)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span class="for">Para famílias</span><h3>Unidades Hall School</h3><p>Formação presencial de 24 meses em laboratórios preparados, com professores acompanhando cada aluno.</p><a class="more" href="../">Faça o quiz e encontre a trilha</a></article>
+      <article class="scard"><span class="ic" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2zM13 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5z"/></svg></span><span class="for">Para escolas</span><h3>Grade Curricular Hall</h3><p>O currículo Hall dentro da sua escola, como disciplina ou contraturno: material, plataforma, kits e formação de professores.</p><a class="more" href="#contato" data-tipo="escola">Quero levar para minha escola</a></article>
+      <article class="scard"><span class="ic" style="background:var(--cyan)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><span class="for">Para todo o Brasil</span><h3>Hall Online</h3><p>Mais de 300 cursos gravados, desafios, certificados e turmas ao vivo, de qualquer cidade.</p><a class="more" href="../">Começar agora</a></article>
+      <article class="scard"><span class="ic" style="background:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span class="for">Para investidores</span><h3>Franquia Hall School</h3><p>Leve a Hall School para a sua cidade com um modelo testado, formação completa e suporte de campo.</p><a class="more" href="#franquias">Ver o modelo de franquia</a></article>
+      <article class="scard"><span class="ic" style="background:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M15 15c2.8 0 5 1.4 6 4"/></svg></span><span class="for">Para empresas</span><h3>Hall Benefício</h3><p>Educação tecnológica como benefício para os filhos dos seus colaboradores, com relatórios de uso para o RH.</p><a class="more" href="#contato" data-tipo="empresa">Quero oferecer na minha empresa</a></article>
+      <article class="scard"><span class="ic" style="background:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><span class="for">Para alunos e pais</span><h3>App Hall School</h3><p>Avatar, cursos, tarefas com XP, certificados e acompanhamento da família, tudo no celular.</p><a class="more" href="../app/">Abrir o app</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="metodologia">
+  <div class="wrap">
+    <div class="sec-head"><span class="kick light">Metodologia Hall</span><h2>Aprender fazendo. Evoluir criando.</h2><p>Inspirada no padrão americano de aprendizagem baseada em projetos e alinhada à BNCC, incluindo a Computação.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Descoberta</h3><p>O aluno conhece as ferramentas e descobre do que mais gosta no universo da tecnologia.</p></div>
+      <div class="step"><h3>Prática</h3><p>Cada conceito vira exercício na hora, com professor ao lado.</p></div>
+      <div class="step"><h3>Projetos</h3><p>O que ele aprende vira entrega real: um robô, um jogo, um app, uma marca.</p></div>
+      <div class="step"><h3>Evolução</h3><p>Feedback constante, novos desafios e certificados a cada etapa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="cursos">
+  <div class="wrap">
+    <div class="sec-head"><span class="kick">Cursos</span><h2>Sete trilhas para as profissões do futuro</h2><p>Todos começam pela Academia Digital, a base essencial do primeiro mês.</p></div>
+    <div class="courses">
+      <div class="course"><span class="ic" style="background:#e8efff;color:var(--blue-2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9.5 16h5"/></svg></span><h3>Robótica</h3><p>Construção de robôs, sensores, Arduino e pensamento de engenheiro.</p></div>
+      <div class="course"><span class="ic" style="background:#e3f0ff;color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><h3>Programação</h3><p>Da lógica em blocos ao JavaScript, criando sites e aplicativos.</p></div>
+      <div class="course"><span class="ic" style="background:#f1e8ff;color:var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg></span><h3>Inteligência Artificial</h3><p>Como a IA funciona e como usá-la para criar e resolver problemas.</p></div>
+      <div class="course"><span class="ic" style="background:#e3fbf1;color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 0 1 3.9 4.8l-1 4.6a2 2 0 0 1-3.4 1L15 16H9l-2.5 2.4a2 2 0 0 1-3.4-1l-1-4.6A4 4 0 0 1 6 8z"/></svg></span><h3>Criação de Jogos</h3><p>Game design e programação de jogos 2D e 3D, do Minecraft à Unreal.</p></div>
+      <div class="course"><span class="ic" style="background:#ffe9ef;color:#e0446b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.9-.5-1.1.2-2.1 1.4-2.1H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/></svg></span><h3>Design Gráfico</h3><p>Logos, posts e identidade visual, com portfólio de projetos reais.</p></div>
+      <div class="course"><span class="ic" style="background:#fff3dc;color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><h3>Empreendedorismo Digital</h3><p>Ideias que viram negócio: vender online, divulgar e cuidar do dinheiro.</p></div>
+      <div class="course"><span class="ic" style="background:#e0f4fd;color:#0284c7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span><h3>Informática</h3><p>Domínio do computador, internet com segurança, documentos e apresentações.</p></div>
+      <div class="course cta"><h3>Qual combina com seu filho?</h3><p>Responda 4 perguntas e receba a trilha recomendada para a idade dele.</p><a class="btn btn-white" href="../" style="margin-top:auto;align-self:flex-start">Fazer o quiz</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <span class="kick light">Para quem estudamos</span>
+    <h2>Crianças que saem da escola criando, não só consumindo tecnologia</h2>
+    <p>Cada aluno termina a formação com projetos prontos, certificados e confiança para apresentar o que construiu.</p>
+    <img class="kids" src="../assets/criancas.webp" alt="Crianças e adolescentes sorrindo juntos" width="1392" height="672">
+  </div>
+</section>
+
+<section class="sec soft" id="app">
+  <div class="wrap app">
+    <div class="phone" aria-hidden="true"><div class="scr"><b>Bem-vindo<br>de volta!</b><div class="row"><span class="chip on">Sou menino</span><span class="chip">Sou menina</span></div><img src="../assets/app/hall-bust.webp" alt=""><div class="fake" style="position:relative;z-index:1"><i></i><i></i><i class="b"></i></div></div></div>
+    <div>
+      <span class="kick">App Hall School</span>
+      <h2 style="font-size:clamp(30px,4vw,48px);margin:14px 0 14px">A escola inteira no bolso do aluno e da família</h2>
+      <p style="font-size:18px;color:var(--muted)">O app conecta aluno, família e escola, e mostra o progresso de verdade.</p>
+      <div class="feats">
+        <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><div><b>Avatar que representa o aluno</b><span>Cabelo, pele, roupa e acessórios escolhidos por ele.</span></div></div>
+        <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></i><div><b>Cursos, tarefas e XP</b><span>Progresso por trilha, tarefas do dia e níveis.</span></div></div>
+        <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg></i><div><b>Certificados e medalhas</b><span>Conquistas que viram portfólio.</span></div></div>
+        <div class="feat"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5"/></svg></i><div><b>Área da família</b><span>Os pais acompanham tudo com o código família.</span></div></div>
+      </div>
+      <a class="btn btn-blue" href="../app/">Abrir o app</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="franquias">
+  <div class="wrap fran">
+    <div>
+      <span class="kick light">Seja franqueado</span>
+      <h2 style="font-size:clamp(30px,4vw,48px);margin:14px 0 18px">Leve a Hall School para a sua cidade</h2>
+      <p style="font-size:18px;color:#a5b4cf;margin-bottom:22px">Um negócio de educação com propósito, num mercado que cresce: pais querem que os filhos aprendam a criar com tecnologia.</p>
+      <ul style="list-style:none;padding:0;margin:0 0 30px;display:grid;gap:12px;color:#dbe6ff">
+        <li>✓ Currículo de 24 meses pronto, alinhado à BNCC</li>
+        <li>✓ Universidade Hall: formação de franqueados e professores</li>
+        <li>✓ Playbook de abertura em 90 dias e consultor de campo</li>
+        <li>✓ Marketing nacional, app e funil digital de matrículas</li>
+      </ul>
+      <a class="btn btn-white" href="#contato" data-tipo="franquia">Quero ser franqueado</a>
+    </div>
+    <div class="ftable">
+      <div><span>Investimento total</span><b>a partir de R$ 350 mil</b></div>
+      <div><span>Taxa de franquia</span><b>R$ 70 mil</b></div>
+      <div><span>Royalties</span><b>8% + 2% fundo de marketing</b></div>
+      <div><span>Capacidade da unidade</span><b>até 350 alunos</b></div>
+      <div><span>Payback estimado</span><b>24 a 30 meses</b></div>
+      <div><span>Perfil</span><b>Cidades com mais de 100 mil habitantes</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contato">
+  <div class="wrap contact">
+    <div>
+      <span class="kick">Contato</span>
+      <h2 style="font-size:clamp(30px,4vw,48px);margin:14px 0 16px">Vamos conversar?</h2>
+      <p style="font-size:18px;color:var(--muted)">Escolha o assunto e deixe seus dados. Nossa equipe responde pelo WhatsApp.</p>
+      <div class="contact-info">
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><div><b>Unidade Santo Amaro</b><span>Rua Amador Bueno, 308 · Santo Amaro · São Paulo/SP</span></div></div>
+        <div><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></i><div><b>Famílias</b><span>Matrículas pelo quiz em <a href="../" style="color:var(--blue-2);font-weight:800">hallscholl.v8.ia.br</a></span></div></div>
+      </div>
+    </div>
+    <form class="box" id="form" novalidate>
+      <div class="tabs" role="group" aria-label="Assunto">
+        <button type="button" data-t="escola" aria-pressed="true">Sou escola</button>
+        <button type="button" data-t="franquia" aria-pressed="false">Quero uma franquia</button>
+        <button type="button" data-t="empresa" aria-pressed="false">Sou empresa</button>
+        <button type="button" data-t="outro" aria-pressed="false">Outro assunto</button>
+      </div>
+      <div class="fgrid">
+        <div class="field"><label for="nome">Seu nome</label><input id="nome" autocomplete="name" maxlength="120" required></div>
+        <div class="field"><label for="whats">WhatsApp com DDD</label><input id="whats" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(11) 99999-9999" maxlength="16" required></div>
+        <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" maxlength="160"></div>
+        <div class="field"><label for="cidade">Cidade / UF</label><input id="cidade" maxlength="80" placeholder="São Paulo/SP"></div>
+        <div class="field full"><label for="org" id="org-l">Nome da escola</label><input id="org" maxlength="160"></div>
+        <div class="field full"><label for="msg">Mensagem (opcional)</label><textarea id="msg" maxlength="1500" placeholder="Conte um pouco sobre o que você procura"></textarea></div>
+      </div>
+      <button class="btn btn-blue" id="send" style="margin-top:18px;width:100%">Enviar</button>
+      <p class="msg" id="out" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div><a class="brand" href="#inicio"><img src="../assets/logo.png" alt="" width="42" height="42"><span><b>HALL SCHOOL</b><small>of the future</small></span></a>
+        <p style="margin-top:16px;font-size:14.5px;max-width:320px">Educação tecnológica para crianças e adolescentes de 6 a 16 anos.</p></div>
+      <div><h4>Soluções</h4><ul><li><a href="../">Unidades</a></li><li><a href="#solucoes">Grade Curricular</a></li><li><a href="#solucoes">Hall Online</a></li><li><a href="#solucoes">Hall Benefício</a></li></ul></div>
+      <div><h4>Institucional</h4><ul><li><a href="#quem-somos">Quem somos</a></li><li><a href="#metodologia">Metodologia</a></li><li><a href="#cursos">Cursos</a></li><li><a href="#franquias">Seja franqueado</a></li></ul></div>
+      <div><h4>Acesso</h4><ul><li><a href="../app/">App do aluno</a></li><li><a href="../app/#familia">Área dos pais</a></li><li><a href="#contato">Contato</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© <span id="yr">2026</span> Hall School. Todos os direitos reservados.</span><span>Rua Amador Bueno, 308 · Santo Amaro · São Paulo/SP</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  $("#yr").textContent = new Date().getFullYear();
+  const top = $("#top");
+  const onScroll = () => top.classList.toggle("solid", scrollY > 30);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const burger = $("#burger"), menu = $("#menu");
+  burger.addEventListener("click", () => { const o = !menu.classList.contains("open"); menu.classList.toggle("open", o); top.classList.toggle("open", o); burger.setAttribute("aria-expanded", String(o)); });
+  menu.addEventListener("click", e => { if (e.target.closest("a")) { menu.classList.remove("open"); top.classList.remove("open"); burger.setAttribute("aria-expanded", "false"); } });
+
+  // Contact form
+  const LABEL = { escola: "Nome da escola", franquia: "Cidade de interesse para a franquia", empresa: "Nome da empresa", outro: "Organização (opcional)" };
+  let tipo = "escola";
+  const setTipo = t => {
+    tipo = t;
+    document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
+    $("#org-l").textContent = LABEL[t];
+  };
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => setTipo(b.dataset.t)));
+  document.querySelectorAll("[data-tipo]").forEach(a => a.addEventListener("click", () => setTipo(a.dataset.tipo)));
+  const w = $("#whats");
+  w.addEventListener("input", () => {
+    const d = w.value.replace(/\D/g, "").slice(0, 11);
+    w.value = d.length > 2 ? `(${d.slice(0,2)}) ` + (d.length > 7 ? `${d.slice(2, d.length-4)}-${d.slice(-4)}` : d.slice(2)) : d.length ? `(${d}` : "";
+  });
+  $("#form").addEventListener("submit", async e => {
+    e.preventDefault();
+    const out = $("#out"); out.className = "msg"; out.textContent = "";
+    const nome = $("#nome").value.trim(), whatsapp = w.value.replace(/\D/g, "");
+    if (nome.length < 2 || whatsapp.length < 10) { out.className = "msg err"; out.textContent = "Preencha seu nome e um WhatsApp com DDD."; return; }
+    const btn = $("#send"); btn.disabled = true; btn.textContent = "Enviando…";
+    try {
+      const r = await fetch("https://hmnhcinkmfwtutkbxejb.supabase.co/rest/v1/hallschool_contatos", {
+        method: "POST",
+        headers: { apikey: "sb_publishable_U-B2cBm468M1lHoGZIzSnA_lmBsWe1S", "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({ tipo, nome, whatsapp, email: $("#email").value.trim() || null, cidade: $("#cidade").value.trim() || null, organizacao: $("#org").value.trim() || null, mensagem: $("#msg").value.trim() || null })
+      });
+      if (!r.ok) throw new Error(await r.text());
+      $("#form").reset(); setTipo(tipo);
+      out.className = "msg ok"; out.textContent = "Recebemos seu contato! Nossa equipe vai falar com você pelo WhatsApp.";
+    } catch (err) {
+      console.error(err); out.className = "msg err"; out.textContent = "Não conseguimos enviar agora. Confira sua conexão e tente de novo.";
+    }
+    btn.disabled = false; btn.textContent = "Enviar";
+  });
+})();
+</script>
+</body>
+</html>
